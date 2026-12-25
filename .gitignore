@@ -1,0 +1,2 @@
+# 投稿データには Email が入るので GitHub に載せない
+data/*.csv

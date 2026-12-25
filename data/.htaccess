@@ -1,0 +1,2 @@
+# data フォルダの中身（Email を含む CSV）をブラウザから開けないようにする
+Require all denied
