@@ -1,6 +1,10 @@
 <?php
 require_once "funcs.php";
 
+// サーバーやブラウザに古い画面を保存させず、いつも最新の投稿を表示する
+header("Cache-Control: no-store, no-cache, must-revalidate, private, max-age=0");
+header("Expires: Thu, 01 Jan 1970 00:00:00 GMT");
+
 // 1. CSV を1行ずつ読んで、配列 $rows に入れる
 $rows = [];
 if (is_file(DATA_FILE)) {                 // まだ投稿が無いときはファイルも無い
