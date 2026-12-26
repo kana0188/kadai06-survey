@@ -1,22 +1,8 @@
 <?php
 require_once "funcs.php";
 
-// サーバーやブラウザに古い画面を保存させず、いつも最新の投稿を表示する
-header("Cache-Control: no-store, no-cache, must-revalidate, private, max-age=0");
-header("Expires: Thu, 01 Jan 1970 00:00:00 GMT");
-
-// 1. CSV を1行ずつ読んで、配列 $rows に入れる
-$rows = [];
-if (is_file(DATA_FILE)) {                 // まだ投稿が無いときはファイルも無い
-    $file = fopen(DATA_FILE, "r");
-    flock($file, LOCK_SH);
-    while (($row = fgetcsv($file, 0, ",", '"', "")) !== false) {
-        if (count($row) !== count(COLUMNS)) continue;    // 空行や壊れた行は飛ばす
-        $rows[] = array_combine(COLUMNS, $row);          // $row["name"] のように使えるようにする
-    }
-    fclose($file);
-}
-$rows  = array_reverse($rows);            // 新しい投稿を上にする
+// 1. CSV を読む（新しい順）
+$rows  = load_rows();
 $total = count($rows);
 
 // 平均を出す（0件のときは 0）
@@ -71,25 +57,9 @@ if ($sort !== "new") {
         return [$b[$sort], $b["date"]] <=> [$a[$sort], $a["date"]];
     });
 }
+
+page_header("read.php", "みんなのレビュー", "使ってよかった制度を、★と体験談でさがせます。");
 ?>
-<!DOCTYPE html>
-<html lang="ja">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>みんなのレビュー｜使ってよかった制度レビュー</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-    <header>
-        <div class="inner">
-            <h1>みんなのレビュー</h1>
-            <p>使ってよかった制度を、★と体験談で探せます。</p>
-            <nav><a href="index.php">投稿する</a><a href="read.php" aria-current="page">みんなのレビュー</a></nav>
-        </div>
-    </header>
 
     <main>
         <?php if (isset($_GET["done"])): ?>
@@ -177,6 +147,7 @@ if ($sort !== "new") {
                                     <th>コツ</th>
                                     <th>分野</th>
                                     <th>実施元</th>
+                                    <th>地域</th>
                                     <th>利用年</th>
                                     <th>名前</th>
                                     <th>Email</th>
@@ -193,6 +164,7 @@ if ($sort !== "new") {
                                         <td class="long"><?= $row["tips"] === "" ? "なし" : nl2br(h($row["tips"])) ?></td>
                                         <td><?= h($row["category"]) ?></td>
                                         <td><?= h($row["provider"]) ?></td>
+                                        <td><?= h($row["pref"]) ?></td>
                                         <td><?= h($row["year"]) ?>年</td>
                                         <td><?= h($row["name"]) ?></td>
                                         <td>非公開</td>

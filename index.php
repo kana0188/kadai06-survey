@@ -1,22 +1,7 @@
-<?php require_once "funcs.php"; ?>
-<!DOCTYPE html>
-<html lang="ja">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>使ってよかった制度レビュー</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-    <header>
-        <div class="inner">
-            <h1>使ってよかった制度レビュー</h1>
-            <p>国や自治体の制度を使った体験を、次に使う人へ。</p>
-            <nav><a href="index.php" aria-current="page">投稿する</a><a href="read.php">みんなのレビュー</a></nav>
-        </div>
-    </header>
+<?php
+require_once "funcs.php";
+page_header("index.php", "使ってよかった制度レビュー", "国や自治体の制度を使った体験を、次に使う人へ。");
+?>
 
     <main class="narrow">
         <p class="caution">投稿は誰でも読めます。病歴や収入、住所など、個人が特定される内容は書かないでください。</p>
@@ -50,6 +35,19 @@
                         <option value="">選んでください</option>
                         <?php foreach (PROVIDERS as $item): ?>
                             <option><?= h($item) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+                <label>使った地域
+                    <select name="pref" required>
+                        <option value="">選んでください</option>
+                        <option><?= h(PREF_NONE) ?></option>
+                        <?php foreach (REGIONS as $region => $list): ?>
+                            <optgroup label="<?= h($region) ?>">
+                                <?php foreach ($list as $name => $position): ?>
+                                    <option><?= h($name) ?></option>
+                                <?php endforeach; ?>
+                            </optgroup>
                         <?php endforeach; ?>
                     </select>
                 </label>

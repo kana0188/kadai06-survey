@@ -28,6 +28,7 @@ if (strlen($data["email"]) > 200 || !filter_var($data["email"], FILTER_VALIDATE_
 if ($data["seido"] === "" || mb_strlen($data["seido"], "UTF-8") > 100) $errors[] = "制度名を100文字以内で入力してください。";
 if (!in_array($data["category"], CATEGORIES, true)) $errors[] = "分野を選んでください。";
 if (!in_array($data["provider"], PROVIDERS, true)) $errors[] = "実施元を選んでください。";
+if ($data["pref"] !== PREF_NONE && !in_array($data["pref"], prefs(), true)) $errors[] = "使った地域を選んでください。";
 if (!in_array($data["year"], array_map("strval", years()), true)) $errors[] = "利用した年を選んでください。";
 if (!in_array($data["satisfaction"], $scores, true)) $errors[] = "満足度の★を選んでください。";
 if (!in_array($data["ease"], $scores, true)) $errors[] = "申請のしやすさの★を選んでください。";
@@ -58,20 +59,11 @@ if (count($errors) === 0) {
     }
     $errors[] = "保存できませんでした。data フォルダの .htaccess と書き込み権限を確認してください。";
 }
+
+page_header("", "投稿できませんでした", "入力した内容を確認してください。");
 ?>
-<!DOCTYPE html>
-<html lang="ja">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>投稿できませんでした｜使ってよかった制度レビュー</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
     <main class="narrow">
-        <h1>投稿できませんでした</h1>
         <ul class="errors">
             <?php foreach ($errors as $error): ?>
                 <li><?= h($error) ?></li>
