@@ -26,6 +26,6 @@ https://eunoia-space.jp/kadai06-survey/
 
 ## ⑦フリー項目（感想、シェアしたいこと等なんでも）
 - [感想]
-  - （あとで記入）
+  - これまでの課題の中で一番難しかったです。自分のサーバーでアップロードする際に、すでに入っているWordpressのデータが上書きされてしまったので焦りました。こんなのあったらいいなで作成しましたが、似たようなサイトは既にあったので参考にさせていただきました！
 - [参考記事]
-  - 1. https://github.com/mingming8000/kadai06-survey （ほかの受講生の作品。構成を参考にした）
+  - https://www.iju-join.jp/support_search/index.html
